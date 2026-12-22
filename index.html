@@ -160,16 +160,19 @@ a{color:inherit}
 
 .scene3d{position:absolute;left:68%;top:50%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);perspective:1800px;perspective-origin:50% 40%}
 .watch{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.layer{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,opacity;transition:filter .5s ease}
+.layer{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.layer .mv,.lens i{will-change:transform}
+.lens{position:absolute;inset:9.4%;border-radius:50%;overflow:hidden;transform:translateZ(.15px)}
+.lens i{position:absolute;inset:-60%;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 58%)}
 .layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .layer.strap svg{top:-62%;height:224%}
 .layer.lit{filter:drop-shadow(0 0 18px rgba(255,201,74,.55)) brightness(1.15)}
 .shadow{position:absolute;left:8%;right:8%;top:70%;height:50%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);
-  transform:translateZ(-120px);filter:blur(8px)}
+  transform:translateZ(-120px)}
 
 .copy{position:absolute;left:clamp(20px,7vw,120px);top:50%;transform:translateY(-50%);width:min(520px,40vw);z-index:5}
 .scene{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;transition:none}
-.js .scene{opacity:0;visibility:hidden}
+.js .scene{opacity:0;visibility:hidden;will-change:transform,opacity}
 .eyebrow{font:400 12px/1.4 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 22px;display:flex;align-items:center;gap:14px}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
 h1,h2,h3{font-weight:400;margin:0}
@@ -260,12 +263,18 @@ footer a:hover{color:var(--gold-hi)}
   .lede{font-size:16px;margin-bottom:20px}
   .scene h2{font-size:clamp(28px,8vw,40px);margin-bottom:12px}
   .eyebrow{margin-bottom:14px}
-  .hint{display:none}
+  .hint,.grain{display:none}
+  .layer.lit{filter:brightness(1.22)}
+  .bar{padding:14px 16px}
+  .mark{font-size:13px;letter-spacing:.08em;gap:8px}
+  .bar .btn{white-space:nowrap;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,11,22,.85)}
+  .bar .btn .pre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .parts li{padding:8px 0 8px 40px}
   .parts li::before{top:10px}
   .parts b{font-size:17px}
   .parts span{font-size:13.5px}
   .parts li:not(.on) span{display:none}
+  .parts li.on span{height:3em}
   .specs dd{font-size:20px}
   .specs div{padding:12px}
   .progress,.caption{display:none}
@@ -279,9 +288,68 @@ footer a:hover{color:var(--gold-hi)}
 .rm .hero{height:auto}
 .rm .stage{position:relative;height:auto;min-height:100svh;padding:120px 0 80px}
 .rm .scene3d{position:relative;left:auto;top:auto;margin:0 auto 60px}
-.rm .copy{position:relative;left:auto;top:auto;transform:none;width:min(560px,90vw);margin:0 auto;height:auto;bottom:auto}
+.rm .copy{position:relative;left:auto;right:auto;top:auto;transform:none;width:min(560px,90vw);margin:0 auto;height:auto;bottom:auto}
 .rm .scene{position:relative;top:auto;bottom:auto;transform:none;opacity:1!important;visibility:visible!important;margin-bottom:72px}
-.rm .progress,.rm .caption,.rm .hint,.rm .stage::after{display:none}
+.rm .progress,.rm .caption,.rm .hint,.rm .readout,.rm .stage::after{display:none}
+.rm .parts li span,.rm .parts li:not(.on) span{display:block;height:auto}
+.rm .parts li,.rm .parts li b{color:var(--ivory)}
+@media (max-width:860px){
+  .eyebrow{letter-spacing:.2em;white-space:nowrap}
+  .readout strong,.specs dd{white-space:nowrap}
+}
+@media (max-width:380px){
+  .mark{font-size:12px;letter-spacing:.04em}
+  .specs dd{font-size:18px}
+  .specs dt{letter-spacing:.12em}
+}
+/* short phones, and small iPhones with the toolbars showing */
+@media (max-width:860px) and (max-height:700px){
+  :root{--w:min(37vh,76vw)}
+  .scene3d{top:27%}
+  .stage{--gy:27%}
+  .copy{bottom:16px}
+  .hero h1{font-size:36px;margin-bottom:10px}
+  .hero h1 .tag{font-size:17px;margin-top:8px}
+  .lede{font-size:14.5px;line-height:1.45;margin-bottom:14px}
+  .scene h2{font-size:25px;margin-bottom:10px}
+  .eyebrow{margin-bottom:8px}
+  .parts li{padding:4px 0 4px 34px}
+  .parts li::before{top:8px}
+  .parts b{font-size:15px;margin:0}
+  .parts span{font-size:12.5px;line-height:1.4}
+  .parts li.on span{height:2.8em}
+  .readout{margin-top:12px}
+  .readout strong{font-size:26px;margin-top:6px}
+  .specs{margin-bottom:14px}
+  .specs div{padding:9px 10px}
+  .btn.lg{padding:14px 22px;font-size:15px}
+  .scene .btn.ghost{display:none}
+}
+/* phones held sideways: copy left, watch right */
+@media (max-height:520px) and (orientation:landscape){
+  :root{--w:70vh}
+  .hero{height:640vh}
+  .stage{--gx:74%;--gy:54%}
+  .stage::after,.grain,.hint,.progress,.caption,.scene .eyebrow{display:none}
+  .scene3d{left:74%;top:54%}
+  .copy{left:max(20px,env(safe-area-inset-left));right:auto;top:auto;bottom:18px;transform:none;width:50vw;height:auto}
+  .scene{top:auto;bottom:0;transform:none}
+  .hero h1{font-size:38px;margin-bottom:10px}
+  .hero h1 .tag{font-size:16px;margin-top:8px}
+  .lede{font-size:14.5px;line-height:1.45;margin-bottom:14px}
+  .scene h2{font-size:25px;margin-bottom:10px}
+  .parts{margin:0}
+  .parts li{padding:3px 0 3px 34px}
+  .parts li::before{top:7px}
+  .parts b{font-size:14.5px;margin:0}
+  .parts li span{display:none}
+  .readout{margin-top:10px}
+  .readout strong{font-size:26px;margin-top:6px;white-space:nowrap}
+  .specs{margin-bottom:14px}
+  .specs div{padding:9px 12px}
+  .specs dd{font-size:18px}
+  .btn.lg{padding:13px 22px;font-size:15px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -293,7 +361,7 @@ footer a:hover{color:var(--gold-hi)}
   <a class="mark" href="./" aria-label="Bankshot Brigade home"><img src="img/icon-192.png" width="28" height="28" alt=""><span>BANKSHOT</span>&nbsp;BRIGADE</a>
   <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.bankshot.brigade" rel="noopener" data-cta="header">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6L20.6 12.6c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6Z"/></svg>
-    Get it on Google Play</a>
+    <span><span class="pre">Get it on </span>Google Play</span></a>
 </header>
 
 <main>
@@ -494,6 +562,15 @@ footer a:hover{color:var(--gold-hi)}
 const NS='http://www.w3.org/2000/svg';
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+// moving parts get their own stacked SVG, so the browser can move them without redrawing the artwork beneath
+const plane=(host,cls='')=>{const v=el('svg',{viewBox:'-250 -250 500 500',class:cls});host.parentNode.appendChild(v);v.style.transform=`translateZ(${(host.parentNode.children.length-1)*.15}px)`;v._z=+((host.parentNode.children.length-1)*.15).toFixed(2);return v};
+// write to the DOM only when a value really changed
+const memo=(n,k)=>{const c=n._m||(n._m={});return v=>c[k]===v?false:(c[k]=v,true)};
+const A=(n,k,v)=>{memo(n,k)(v)&&n.setAttribute(k,v)};
+const C=(n,k,v)=>{memo(n,'$'+k)(v)&&(n.style[k]=v)};
+const T=(n,v)=>{memo(n,'#')(v)&&(n.textContent=v)};
+const fade=(n,o)=>{C(n,'opacity',o.toFixed(3));C(n,'visibility',o>.002?'visible':'hidden')};
+const spin=(n,d)=>C(n,'transform',`translateZ(${n._z||0}px) rotate(${d.toFixed(2)}deg)`);
 const TAU=Math.PI*2, rad=d=>d*Math.PI/180;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -505,6 +582,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function defs(svg,html){const d=el('defs',{},svg);d.innerHTML=html;return d}
 const GOLD=`<linearGradient id="IDg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".28" stop-color="#e2be7a"/><stop offset=".55" stop-color="#9c7131"/><stop offset=".78" stop-color="#e9cb8c"/><stop offset="1" stop-color="#6d4b1c"/></linearGradient>`;
 
+const bezel={};
 /* ---------- strap ---------- */
 (()=>{const s=$('#svgStrap');
  defs(s,`<linearGradient id="lea" x1="0" x2="1"><stop offset="0" stop-color="#0b0d12"/><stop offset=".5" stop-color="#1b2130"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
@@ -531,7 +609,7 @@ const GOLD=`<linearGradient id="IDg" x1="0" y1="0" x2="1" y2="1"><stop offset="0
  const tp=el('textPath',{href:'#ring'},t);tp.textContent='BANKSHOT BRIGADE · CALIBRE BB-1.10 · RICOCHET CHRONOMETER · 1 TO 4 PLAYERS · ANDROID ·';
  el('circle',{r:150,fill:'url(#sap)',stroke:'#6d4b1c','stroke-width':4},s);
  // rotor visible through sapphire
- const rotor=el('g',{id:'rotor'},s);
+ const rotor=plane(s,'mv');bezel.rotor=rotor;
  el('path',{d:'M0 0 L-140 -40 A146 146 0 0 1 140 -40 Z',fill:'url(#gb)',opacity:.85},rotor);
  el('circle',{r:16,fill:'#2a1d0a',stroke:'#e2be7a'},rotor);
  const st=el('text',{y:-92,'text-anchor':'middle',fill:'#3a2508','font-family':'Marcellus','font-size':15,'letter-spacing':3},rotor);st.textContent='SMARTSPHERE';
@@ -544,8 +622,9 @@ const gears=[];
  <radialGradient id="jewel" cx=".35" cy=".35"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".5" stop-color="#c0142e"/><stop offset="1" stop-color="#4a0010"/></radialGradient>`);
  el('circle',{r:200,fill:'#1a1408'},s);
  el('circle',{r:196,fill:'url(#cotes)',opacity:.35},s);
+ const gs=plane(s);
  const gear=(cx,cy,teeth,R,fill,ratio)=>{
-   const g=el('g',{transform:`translate(${cx} ${cy})`},s);const r=el('g',{},g);
+   const g=el('g',{transform:`translate(${cx} ${cy})`},gs);const r=el('g',{},g);
    let d='';const r0=R-R*.09,r1=R;
    for(let i=0;i<teeth;i++){const a0=i/teeth*TAU,a1=(i+.25)/teeth*TAU,a2=(i+.5)/teeth*TAU,a3=(i+.75)/teeth*TAU;
      const P=(r,a)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`;
@@ -563,15 +642,16 @@ const gears=[];
  gear(-70,104,24,34,'#e3c487',2.4);
  gear(88,-104,20,28,'#d9b678',-3.1);
  // bridges
- el('path',{d:'M-190 30 Q-120 -10 -40 -140 L10 -120 Q-70 20 -170 90 Z',fill:'url(#cotes)',stroke:'#6d4b1c','stroke-width':1.5,opacity:.95},s);
- el('path',{d:'M30 190 Q60 110 180 70 L190 120 Q100 150 80 196 Z',fill:'url(#cotes)',stroke:'#6d4b1c','stroke-width':1.5,opacity:.95},s);
+ const top=plane(s),bs=plane(s);
+ el('path',{d:'M-190 30 Q-120 -10 -40 -140 L10 -120 Q-70 20 -170 90 Z',fill:'url(#cotes)',stroke:'#6d4b1c','stroke-width':1.5,opacity:.95},top);
+ el('path',{d:'M30 190 Q60 110 180 70 L190 120 Q100 150 80 196 Z',fill:'url(#cotes)',stroke:'#6d4b1c','stroke-width':1.5,opacity:.95},top);
  // balance wheel
- const bw=el('g',{transform:'translate(-120 -10)'},s);const bwi=el('g',{id:'balance'},bw);
+ const bw=el('g',{transform:'translate(-120 -10)'},bs);const bwi=el('g',{},bw);bezel.balance=bwi;
  el('circle',{r:40,fill:'none',stroke:'url(#gm)','stroke-width':6},bwi);
  for(let i=0;i<3;i++)el('rect',{x:-2,y:-40,width:4,height:40,fill:'url(#gm)',transform:`rotate(${i*120})`},bwi);
  el('path',{d:'M0 0 '+Array.from({length:40},(_,i)=>{const a=i*.5,r=4+i*.75;return`L${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`}).join(' '),fill:'none',stroke:'#8fb0d8','stroke-width':.9,opacity:.8},bw);
- for(const[x,y]of[[-40,-140],[180,96],[-170,60],[10,-120],[150,-40],[-30,170]])el('circle',{cx:x,cy:y,r:5,fill:'url(#jewel)',stroke:'#e3c487','stroke-width':1.5},s);
- const tx=el('text',{x:10,y:150,'text-anchor':'middle',fill:'#3a2508','font-family':'Share Tech Mono','font-size':10,'letter-spacing':3},s);tx.textContent='8 ADVERSARIES · 40 SHEETS · ∞';
+ for(const[x,y]of[[-40,-140],[180,96],[-170,60],[10,-120],[150,-40],[-30,170]])el('circle',{cx:x,cy:y,r:5,fill:'url(#jewel)',stroke:'#e3c487','stroke-width':1.5},top);
+ const tx=el('text',{x:10,y:150,'text-anchor':'middle',fill:'#3a2508','font-family':'Share Tech Mono','font-size':10,'letter-spacing':3},top);tx.textContent='8 ADVERSARIES · 40 SHEETS · ∞';
 })();
 
 /* ---------- dial ---------- */
@@ -592,7 +672,7 @@ const dial={};
  const trk=el('g',{},s);
  for(let i=0;i<60;i++){const big=i%5===0;el('line',{x1:0,y1:-188,x2:0,y2:big?-178:-183,stroke:'#f4ecdb','stroke-opacity':big?.9:.45,'stroke-width':big?1.6:.8,transform:`rotate(${i*6})`},trk)}
  // applied indices
- const idx=el('g',{},s);dial.idx=idx;
+ const idx=plane(s);dial.idx=idx;
  for(let i=0;i<12;i++){
    if(i===0){el('path',{d:'M-11 -172 L11 -172 L6 -140 L-6 -140 Z',fill:'url(#gd)',stroke:'#5a3d12','stroke-width':.6},idx);
      el('rect',{x:-3,y:-168,width:6,height:22,rx:1,fill:'#f6f0dc'},idx);continue}
@@ -602,7 +682,7 @@ const dial={};
    el('rect',{x:-1.6,y:-168,width:3.2,height:20,rx:1,fill:'#f6f0dc'},g);
  }
  // brand text
- const tg=el('g',{},s);dial.text=tg;
+ const tg=plane(s),sh=plane(s);dial.text=tg;dial.subLayer=sh;
  const t1=el('text',{y:-108,'text-anchor':'middle',fill:'#f4ecdb','font-family':'Saira Stencil One','font-size':19,'letter-spacing':3},tg);t1.innerHTML='<tspan fill="#ffc94a">BANKSHOT</tspan> BRIGADE';
  const t2=el('text',{y:-90,'text-anchor':'middle',fill:'#d8b26e','font-family':'Share Tech Mono','font-size':8.5,'letter-spacing':4},tg);t2.textContent='RICOCHET CHRONOMETER';
  const t3=el('text',{y:118,'text-anchor':'middle',fill:'#a9b4c6','font-family':'Marcellus','font-size':10,'letter-spacing':5},tg);t3.textContent='ANGLE OF INCIDENCE · 360°';
@@ -615,7 +695,7 @@ const dial={};
    for(let i=0;i<ticks;i++)el('line',{x1:0,y1:-35,x2:0,y2:-29,stroke:'#f4ecdb','stroke-opacity':.75,'stroke-width':1,transform:`rotate(${i*360/ticks})`},g);
    const l=el('text',{y:16,'text-anchor':'middle',fill:'#d8b26e','font-family':'Share Tech Mono','font-size':7,'letter-spacing':1.6},g);l.textContent=label;
    const v=el('text',{y:-10,'text-anchor':'middle',fill:'#f4ecdb','font-family':'Marcellus','font-size':11},g);v.textContent=txt;
-   const h=el('g',{},g);el('path',{d:'M-1.6 6 L0 -32 L1.6 6 Z',fill:'#ffc94a'},h);el('circle',{r:3.2,fill:'url(#gd)'},g);
+   const hg=el('g',{transform:`translate(${cx} ${cy})`},sh),h=el('g',{},hg);el('path',{d:'M-1.6 6 L0 -32 L1.6 6 Z',fill:'#ffc94a'},h);el('circle',{r:3.2,fill:'url(#gd)'},hg);
    dial.subs.push(h);
  };
  sub(-92,10,'SHEETS',8,'40');
@@ -626,11 +706,11 @@ const dial={};
  const dt=el('text',{x:156,y:5,'text-anchor':'middle',fill:'#0b1f3a','font-family':'Share Tech Mono','font-size':12},tg);dt.textContent=String(new Date().getDate());
 
  // ---------- arena (revealed later) ----------
- const ar=el('g',{opacity:0},s);dial.arena=ar;
+ const ar=plane(s);dial.arena=ar;
  el('circle',{r:WALL,fill:'none',stroke:'#ffc94a','stroke-opacity':.35,'stroke-width':1.2,'stroke-dasharray':'2 5'},ar);
  // physics: bounce inside the case wall
  const P0={x:-78,y:118};
- // aim so every chord sits 0.225R from the centre: seven banks trace a {7/3} star
+ // aim so every chord sits 0.225R from the centre: the banks trace a {7/3} star
  const h=WALL*Math.cos(rad(77)),phi=Math.atan2(P0.y,P0.x),r0=Math.hypot(P0.x,P0.y);
  const ang0=phi-Math.PI+Math.asin(h/r0);
  let p={...P0},d={x:Math.cos(ang0),y:Math.sin(ang0)};const pts=[{...p}];
@@ -660,13 +740,15 @@ const dial={};
 
  // trail
  dial.trailBg=el('polyline',{points:pts.map(q=>`${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '),fill:'none',stroke:'#ffc94a','stroke-opacity':.16,'stroke-width':1,'stroke-dasharray':'3 5'},ar);
- dial.trail=el('polyline',{points:pts.map(q=>`${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '),fill:'none',stroke:'#ffc94a','stroke-width':2.2,'stroke-linejoin':'round','stroke-dasharray':`${L} ${L}`,'stroke-dashoffset':L,filter:'drop-shadow(0 0 3px #ffc94a)'},ar);
+ const trailPts=pts.map(q=>`${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ');
+ dial.glow=el('polyline',{points:trailPts,fill:'none',stroke:'#ffc94a','stroke-opacity':.2,'stroke-width':7,'stroke-linejoin':'round','stroke-dasharray':`${L} ${L}`,'stroke-dashoffset':L},ar);
+ dial.trail=el('polyline',{points:pts.map(q=>`${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '),fill:'none',stroke:'#ffc94a','stroke-width':2.2,'stroke-linejoin':'round','stroke-dasharray':`${L} ${L}`,'stroke-dashoffset':L},ar);
  dial.rings=pts.slice(1,-1).map(q=>el('circle',{cx:q.x,cy:q.y,r:0,fill:'none',stroke:'#fff3cf','stroke-width':1.5,opacity:0},ar));
  // enemy tank
  const enemy=el('g',{transform:`translate(${E.x} ${E.y}) rotate(${Math.atan2(P0.y-E.y,P0.x-E.x)*180/Math.PI})`},ar);dial.enemy=enemy;
  tank(enemy,'#ff7d8e','#7a2433');
  dial.boom=el('circle',{cx:E.x,cy:E.y,r:0,fill:'url(#flash)',opacity:0},ar);
- dial.shell=el('circle',{r:3.6,fill:'#fff6d0',filter:'drop-shadow(0 0 5px #ffc94a)',opacity:0},ar);
+ dial.shell=el('g',{opacity:0},ar);el('circle',{r:13,fill:'url(#flash)',opacity:.7},dial.shell);el('circle',{r:3.6,fill:'#fff6d0'},dial.shell);
 })();
 
 function tank(g,body,dark){
@@ -690,17 +772,16 @@ const hands={};
  const mn=el('g',{},s);hands.m=mn;
  el('path',{d:'M-5 22 L-4.5 -130 L0 -158 L4.5 -130 L5 22 Z',fill:'url(#gh)',stroke:'#4a320e','stroke-width':.8},mn);
  el('path',{d:'M-2 -30 L-1.8 -132 L0 -146 L1.8 -132 L2 -30 Z',fill:'#f6f0dc'},mn);
- const sc=el('g',{},s);hands.s=sc;
+ const sc=plane(s,'mv');hands.s=sc;hands.hm=s;
  el('rect',{x:-1,y:-176,width:2,height:216,fill:'#ffc94a'},sc);
  el('path',{d:'M0 -176 L-4 -160 L4 -160 Z',fill:'#ffc94a'},sc);
  el('circle',{cy:28,r:6,fill:'none',stroke:'#ffc94a','stroke-width':2},sc);
  // the pinion is a tank
- const tk=el('g',{},s);hands.tank=tk;const inner=el('g',{transform:'scale(1.05)'},tk);
+ const tk=el('g',{},plane(s));hands.tank=tk;const inner=el('g',{transform:'scale(1.05)'},tk);
  hands.turret=tank(inner,'#ffc94a','#6b4a08');
 })();
 
 /* ---------- case + bezel ---------- */
-const bezel={};
 (()=>{const s=$('#svgCase');
  defs(s,GOLD.replace('IDg','gc')+`<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2e"/><stop offset="1" stop-color="#03070f"/></linearGradient>`);
  // lugs
@@ -709,12 +790,12 @@ const bezel={};
  const cr=el('g',{transform:'translate(236 0)'},s);bezel.crown=cr;
  el('rect',{x:0,y:-10,width:12,height:20,fill:'url(#gc)'},cr);
  el('rect',{x:10,y:-24,width:20,height:48,rx:5,fill:'url(#gc)',stroke:'#4a320e'},cr);
- const kn=el('g',{},cr);bezel.knurl=kn;for(let i=-20;i<=20;i+=4)el('line',{x1:12,y1:i,x2:28,y2:i,stroke:'rgba(60,40,10,.55)','stroke-width':1.2},kn);
+ const kn=el('g',{transform:'translate(236 0)'},plane(s,'mv'));bezel.knurlLayer=kn.parentNode;bezel.knurl=kn;for(let i=-20;i<=20;i+=4)el('line',{x1:12,y1:i,x2:28,y2:i,stroke:'rgba(60,40,10,.55)','stroke-width':1.2},kn);
  // case ring
  const ring='M0 -242 A242 242 0 1 1 -0.1 -242 Z M0 -201 A201 201 0 1 0 0.1 -201 Z';
  el('path',{d:ring,fill:'url(#gc)','fill-rule':'evenodd',stroke:'#4a320e','stroke-width':1.2},s);
  // rotating bezel insert with degree scale
- const bz=el('g',{},s);bezel.g=bz;
+ const bz=plane(s,'mv');bezel.g=bz;
  el('path',{d:'M0 -234 A234 234 0 1 1 -0.1 -234 Z M0 -206 A206 206 0 1 0 0.1 -206 Z',fill:'url(#ink)','fill-rule':'evenodd'},bz);
  for(let a=0;a<360;a+=5){const big=a%30===0;if(big)continue;el('line',{x1:0,y1:-232,x2:0,y2:a%10===0?-223:-227,stroke:'#d8b26e','stroke-width':1,transform:`rotate(${a})`},bz)}
  for(let a=0;a<360;a+=30){
@@ -728,10 +809,9 @@ const bezel={};
 /* ---------- crystal ---------- */
 (()=>{const s=$('#svgGlass');
  defs(s,`<radialGradient id="cg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#bcd7ff" stop-opacity=".05"/><stop offset="1" stop-color="#bcd7ff" stop-opacity=".02"/></radialGradient>
- <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <clipPath id="gclip"><circle r="203"/></clipPath>`);
  el('circle',{r:203,fill:'url(#cg)',stroke:'rgba(255,255,255,.25)','stroke-width':1},s);
- const shg=el('g',{'clip-path':'url(#gclip)'},s);const sh=el('rect',{x:-420,y:-420,width:840,height:840,fill:'url(#sheen)'},shg);bezel.sheen=sh;
+ const lens=document.createElement('div');lens.className='lens';lens.appendChild(bezel.sheen=document.createElement('i'));s.parentNode.appendChild(lens);
  // aim line etched on the crystal (feature callout)
  bezel.aim=el('path',{d:'M-150 120 L60 -170',stroke:'#ffc94a','stroke-width':1.2,'stroke-dasharray':'6 6',opacity:0,'clip-path':'url(#gclip)'},s);
 })();
@@ -746,116 +826,133 @@ const dots=[...document.querySelectorAll('.progress i')];
 const parts=[...document.querySelectorAll('#parts li')];
 const partLayer=[6,5,4,3,2,1]; // crystal, case/bezel, hands, dial, movement, caseback -> layer index
 const rCount=$('#rCount'),rAngle=$('#rAngle'),rStatus=$('#rStatus'),caption=$('#caption');
-const mobile=()=>matchMedia('(max-width:860px)').matches;
-let target=0,cur=0,visible=true,lastLit=-1;
+const stageEl=$('.stage'),mq=matchMedia('(max-width:860px), (max-height:520px) and (orientation:landscape)');
+let target=0,cur=0,visible=false,raf=0,last=0,lastLit=-1,lastPart=-1,lastStage=-1,W=500,m=false,heroTop=0,travel=1;
 
-function readScroll(){
-  if(reduced){target=0;return}
-  const r=hero.getBoundingClientRect();const total=r.height-innerHeight;
-  target=clamp(-r.top/total);
+// measured only on load, resize and rotation. The stage height (svh) stays put when a phone's address bar slides away.
+function measure(){
+  W=layers[0].offsetWidth||500;m=mq.matches;
+  heroTop=hero.getBoundingClientRect().top+scrollY;travel=Math.max(1,hero.offsetHeight-stageEl.offsetHeight);
+  readScroll();
 }
+function readScroll(){target=reduced?0:clamp((scrollY-heroTop)/travel)}
 function pointAt(len){const P=dial.path;for(let i=0;i<P.segs.length;i++){const s=P.segs[i];if(len<=s.s+s.l||i===P.segs.length-1){const t=clamp((len-s.s)/s.l);return{x:lerp(s.a.x,s.b.x,t),y:lerp(s.a.y,s.b.y,t),i}}}}
 
 function render(p,now){
-  const W=layers[0].offsetWidth||500;const u=W/500;
+  const u=W/500;
   const t1=seg(p,.08,.26), t2=seg(p,.28,.40), t2b=seg(p,.50,.56), t3=seg(p,.54,.64), t4=seg(p,.64,.84), t5=seg(p,.87,.97);
-  const explode=t2*(1-t2b);
+  const explode=t2*(1-t2b), open=explode>.002;
   const arena=t3*(1-t5);
-  const m=mobile();
 
   // whole watch pose
-  let rx=lerp(10,32,t1), ry=lerp(-16,22,t1), rz=lerp(-4,-10,t1), sc=1, tx=0, ty=0;
+  let rx=lerp(10,32,t1), ry=lerp(-16,22,t1), rz=lerp(-4,-10,t1), sc=1;
   rx=lerp(rx,58,t2); ry=lerp(ry,-6,t2); rz=lerp(rz,-28,t2); sc=lerp(sc,m?.78:.86,t2);
   rx=lerp(rx,0,t3); ry=lerp(ry,0,t3); rz=lerp(rz,0,t3); sc=lerp(sc,m?1.06:1.16,t3);
   rx=lerp(rx,12,t5); ry=lerp(ry,-20,t5); rz=lerp(rz,-6,t5); sc=lerp(sc,m?.8:.92,t5);
-  if(!m) tx=lerp(0,-1,t3)*0; // keep column on desktop
   const breathe=Math.sin(now/2400)*1.2*(1-arena);
-  watch.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${sc}) rotateX(${rx+breathe}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  C(watch,'transform',`scale(${sc.toFixed(4)}) rotateX(${(rx+breathe).toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg)`);
 
   // layer stack
   const gap=W*.2;
   layers.forEach((L,i)=>{
-    const zi=+L.dataset.z;let z=zi*2*u + (zi-2.5)*gap*explode;
-    if(zi===-1) z=-6*u - gap*1.2*explode;
-    L.style.transform=`translateZ(${z.toFixed(1)}px)`;
+    const zi=i-1;
+    const z=zi===-1?-6*u-gap*1.2*explode:zi*2*u+(zi-2.5)*gap*explode;
+    C(L,'transform',`translateZ(${z.toFixed(1)}px)`);
   });
-  layers[0].style.opacity=(1-Math.max(explode*1.1,arena)).toFixed(3);
+  fade(layers[0],clamp(1-Math.max(explode*1.1,arena)));
+  // the caseback and movement can't be seen while the watch is closed
+  C(layers[1],'visibility',open?'visible':'hidden');C(layers[2],'visibility',open?'visible':'hidden');
 
   // exploded-view highlight
-  let lit=-1;
-  if(p>.39&&p<.53){lit=Math.min(5,Math.floor(clamp((p-.39)/.13)*6))}
-  if(lit!==lastLit){parts.forEach((li,i)=>li.classList.toggle('on',i===lit));layers.forEach((L,i)=>L.classList.toggle('lit',lit>=0&&partLayer[lit]===i));lastLit=lit}
-  bezel.aim.setAttribute('opacity',(lit===0?.9:0)+'');
+  const step=Math.min(5,Math.floor(clamp((p-.39)/.13)*6));
+  const lit=p>.39&&p<.53?step:-1, part=p>.27&&p<.55?step:-1;
+  if(part!==lastPart){parts.forEach((li,i)=>li.classList.toggle('on',i===part));lastPart=part}
+  if(lit!==lastLit){layers.forEach((L,i)=>L.classList.toggle('lit',lit>=0&&partLayer[lit]===i));lastLit=lit}
+  A(bezel.aim,'opacity',lit===0?.9:0);
 
   // time: scroll winds twelve hours; seconds sweep in real time
   const mins=610+p*720;
-  hands.h.setAttribute('transform',`rotate(${(mins/720*360)%360})`);
-  hands.m.setAttribute('transform',`rotate(${(mins/60*360)%360})`);
-  hands.s.setAttribute('transform',`rotate(${((now/1000)%60)*6})`);
-  const handsOp=1-arena;
-  hands.h.setAttribute('opacity',handsOp);hands.m.setAttribute('opacity',handsOp);hands.s.setAttribute('opacity',handsOp);
-  dial.subs.forEach((h,i)=>h.setAttribute('transform',`rotate(${(p*[540,-720,900][i]+now/1000*[2,0,0][i])%360})`));
-  gears.forEach(g=>g.node.setAttribute('transform',`rotate(${(p*900*g.ratio+now/1000*6*g.ratio)%360})`));
-  const bal=document.getElementById('balance');bal&&bal.setAttribute('transform',`rotate(${Math.sin(now/1000*TAU*2)*200})`);
-  const rot=document.getElementById('rotor');rot&&rot.setAttribute('transform',`rotate(${p*-540})`);
+  A(hands.h,'transform',`rotate(${((mins/2)%360).toFixed(2)})`);
+  A(hands.m,'transform',`rotate(${((mins*6)%360).toFixed(1)})`);
+  fade(hands.hm,1-arena);fade(hands.s,1-arena);
+  if(arena<.998){
+    spin(hands.s,((now/1000)%60)*6);
+    dial.subs.forEach((h,i)=>A(h,'transform',`rotate(${((p*[540,-720,900][i])%360).toFixed(1)})`));
+  }
+  if(open){
+    gears.forEach(g=>A(g.node,'transform',`rotate(${((p*900+now/1000*6)*g.ratio%360).toFixed(1)})`));
+    A(bezel.balance,'transform',`rotate(${(Math.sin(now/1000*TAU*2)*200).toFixed(1)})`);
+    spin(bezel.rotor,p*-540);
+  }
 
   // bezel and crown
-  bezel.g.setAttribute('transform',`rotate(${-t1*360+(dial.path.ang0*180/Math.PI+90)*t3*(1-t5)})`);
-  bezel.knurl.setAttribute('transform',`translate(0 ${((p*400)%4).toFixed(2)})`);
-  bezel.sheen.setAttribute('transform',`translate(${lerp(-200,200,(p*3)%1)} 0)`);
+  spin(bezel.g,-t1*360+(dial.path.ang0*180/Math.PI+90)*arena);
+  C(bezel.knurlLayer,'transform',`translate3d(0,${((p*400)%4*u).toFixed(2)}px,${bezel.knurlLayer._z}px)`);
+  C(bezel.sheen,'transform',`translate3d(${lerp(-40,40,(p*3)%1).toFixed(2)}%,0,0)`);
 
   // dial → arena
-  dial.text.setAttribute('opacity',(1-arena).toFixed(3));
-  dial.idx.setAttribute('opacity',(1-arena*.7).toFixed(3));
-  dial.guil.setAttribute('stroke-opacity',(.07+arena*.05).toFixed(3));
-  dial.arena.setAttribute('opacity',arena.toFixed(3));
+  fade(dial.text,1-arena);fade(dial.subLayer,1-arena);
+  fade(dial.idx,1-arena*.7);
+  fade(dial.arena,arena);
 
   const P=dial.path;
   // the pinion tank drives off to its firing position
-  const tp={x:lerp(0,P.P0.x,t3),y:lerp(0,P.P0.y,t3)};
-  const heading=lerp(-90,P.ang0*180/Math.PI+20,t3);
-  hands.tank.setAttribute('transform',`translate(${tp.x} ${tp.y}) rotate(${heading}) scale(${lerp(1,1.15,arena)})`);
-  hands.turret.setAttribute('transform',`rotate(${lerp(0,-20,t3)})`);
-  hands.tank.setAttribute('opacity',(t5>0&&t5<1?Math.abs(1-2*t5):1).toFixed(3));
-  if(t5>.5){hands.tank.setAttribute('transform',`translate(0 0) rotate(-90)`);hands.turret.setAttribute('transform','')}
+  if(t5>.5){A(hands.tank,'transform','rotate(-90)');A(hands.turret,'transform','rotate(0)')}
+  else{
+    A(hands.tank,'transform',`translate(${lerp(0,P.P0.x,t3).toFixed(1)} ${lerp(0,P.P0.y,t3).toFixed(1)}) rotate(${lerp(-90,P.ang0*180/Math.PI+20,t3).toFixed(1)}) scale(${lerp(1,1.15,arena).toFixed(3)})`);
+    A(hands.turret,'transform',`rotate(${lerp(0,-20,t3).toFixed(1)})`);
+  }
+  A(hands.tank,'opacity',(t5>0&&t5<1?Math.abs(1-2*t5):1).toFixed(2));
 
-  const len=P.L*t4;
-  dial.trail.setAttribute('stroke-dashoffset',(P.L-len).toFixed(1));
-  const hp=pointAt(Math.max(.01,len));
-  dial.shell.setAttribute('cx',hp.x.toFixed(1));dial.shell.setAttribute('cy',hp.y.toFixed(1));
-  dial.shell.setAttribute('opacity',(t4>0&&t4<.995)?1:0);
-  let bounces=0;
-  dial.rings.forEach((r,i)=>{const at=P.segs[i+1].s;const k=clamp((len-at)/40);if(len>=at)bounces++;r.setAttribute('r',(k*18).toFixed(1));r.setAttribute('opacity',(k>0?(1-k)*.9:0).toFixed(2))});
-  const hit=t4>=.995;
-  const bk=clamp((p-.84)/.03);
-  dial.boom.setAttribute('r',(hit?18+bk*30:0).toFixed(1));dial.boom.setAttribute('opacity',(hit?1-bk*.6:0).toFixed(2));
-  dial.enemy.setAttribute('opacity',hit?(1-bk).toFixed(2):'1');
-  rCount.textContent=bounces;
-  rAngle.textContent=bounces?P.incidence[Math.min(bounces,P.incidence.length)-1]+'°':'—';
-  rStatus.textContent=hit?'Hit':t4>0?'In flight':'Armed';
+  if(arena>.002){
+    const len=P.L*t4, off=(P.L-len).toFixed(1);
+    A(dial.trail,'stroke-dashoffset',off);A(dial.glow,'stroke-dashoffset',off);
+    const hp=pointAt(Math.max(.01,len));
+    A(dial.shell,'transform',`translate(${hp.x.toFixed(1)} ${hp.y.toFixed(1)})`);
+    A(dial.shell,'opacity',t4>0&&t4<.995?1:0);
+    let bounces=0;
+    dial.rings.forEach((r,i)=>{const at=P.segs[i+1].s,k=clamp((len-at)/40);if(len>=at)bounces++;A(r,'r',(k*18).toFixed(1));A(r,'opacity',(k>0?(1-k)*.9:0).toFixed(2))});
+    const hit=t4>=.995, bk=clamp((p-.84)/.03);
+    A(dial.boom,'r',(hit?18+bk*30:0).toFixed(1));A(dial.boom,'opacity',(hit?1-bk*.6:0).toFixed(2));
+    A(dial.enemy,'opacity',hit?(1-bk).toFixed(2):'1');
+    T(rCount,String(bounces));
+    T(rAngle,bounces?P.incidence[bounces-1]+'°':'—');
+    T(rStatus,hit?'Hit':t4>0?'In flight':'Armed');
+  }
 
   // copy scenes
-  scenes.forEach(s=>{const fi=.025;let o=Math.min(clamp((p-s.a)/fi),clamp((s.b-p)/fi));if(s.a===0&&p<s.b)o=Math.min(1,clamp((s.b-p)/fi));
-    s.n.style.opacity=o.toFixed(3);s.n.style.visibility=o>0?'visible':'hidden';s.n.style.transform=(m?'':'translateY(-50%) ')+`translateY(${((1-o)*(p<s.a+.03?18:-18)).toFixed(1)}px)`});
-  const stage=[.1,.27,.53,.86,2].findIndex(x=>p<x);dots.forEach((d,i)=>d.classList.toggle('on',i===stage));
-  caption.textContent=['Ref. BB-1.10 · Ricochet Chronometer','Rotating 360° bezel · Unidirectional','Exploded view · 6 components','Complication · The bank shot','Free on Google Play'][stage];
+  scenes.forEach(s=>{const fi=.025,out=clamp((s.b-p)/fi),o=s.a===0?out:Math.min(clamp((p-s.a)/fi),out);
+    fade(s.n,o);C(s.n,'transform',(m?'':'translateY(-50%) ')+`translate3d(0,${((1-o)*(p<s.a+.03?18:-18)).toFixed(1)}px,0)`)});
+  const stage=[.1,.27,.53,.86,2].findIndex(x=>p<x);
+  if(stage!==lastStage){lastStage=stage;dots.forEach((d,i)=>d.classList.toggle('on',i===stage));
+    caption.textContent=['Ref. BB-1.10 · Ricochet Chronometer','Rotating 360° bezel','Exploded view · 6 components','Complication · The bank shot','Free on Google Play'][stage]}
 }
 
 if(reduced){
   // still, readable composition; no scroll choreography
   scenes.forEach(s=>{s.n.style.opacity=1;s.n.style.visibility='visible'});
-  render(0,10*1000);
+  measure();render(0,10*1000);
+  addEventListener('resize',()=>{measure();render(0,10*1000)});
   return;
 }
 addEventListener('scroll',readScroll,{passive:true});
-addEventListener('resize',readScroll);
-new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(hero);
-readScroll();cur=target;
+addEventListener('resize',measure);
+addEventListener('load',measure);
+measure();cur=target;
+// ease by elapsed time, so 60, 90 and 120 Hz screens all move alike; phones already glide, so follow the finger more closely
 function loop(now){
-  if(visible){cur+=(target-cur)*.11;if(Math.abs(target-cur)<.00005)cur=target;render(cur,now)}
-  requestAnimationFrame(loop);
+  const dt=Math.min(64,now-last);last=now;
+  cur+=(target-cur)*(1-Math.exp(-dt/(m?80:140)));
+  if(Math.abs(target-cur)<.00005)cur=target;
+  render(cur,now);
+  raf=requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop);
+// nothing runs once the hero is off screen
+new IntersectionObserver(e=>{
+  const on=e[e.length-1].isIntersecting;if(on===visible)return;visible=on;
+  if(on){readScroll();cur=target;last=performance.now();raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf);
+}).observe(stageEl);
+render(cur,performance.now());
 })();
 </script>
 </body>
