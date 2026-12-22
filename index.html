@@ -163,7 +163,7 @@ a{color:inherit}
 .layer{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .layer .mv,.lens i{will-change:transform}
 .lens{position:absolute;inset:9.4%;border-radius:50%;overflow:hidden;transform:translateZ(.15px)}
-.lens i{position:absolute;inset:-60%;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 58%)}
+.lens i{position:absolute;left:22%;top:0;width:56%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 55.6%,transparent)}
 .layer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .layer.strap svg{top:-62%;height:224%}
 .layer.lit{filter:drop-shadow(0 0 18px rgba(255,201,74,.55)) brightness(1.15)}
@@ -298,6 +298,8 @@ footer a:hover{color:var(--gold-hi)}
   .readout strong,.specs dd{white-space:nowrap}
 }
 @media (max-width:380px){
+  .readout{gap:22px}
+  .readout strong{font-size:29px}
   .mark{font-size:12px;letter-spacing:.04em}
   .specs dd{font-size:18px}
   .specs dt{letter-spacing:.12em}
@@ -426,7 +428,7 @@ footer a:hover{color:var(--gold-hi)}
         </div>
       </div>
 
-      <div class="scene" data-from=".89" data-to="1.01">
+      <div class="scene" data-from=".89" data-to="2">
         <p class="eyebrow">Free on Google Play</p>
         <h2>Wear the angle. <em>Play the shot.</em></h2>
         <dl class="specs">
@@ -563,7 +565,9 @@ const NS='http://www.w3.org/2000/svg';
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
 // moving parts get their own stacked SVG, so the browser can move them without redrawing the artwork beneath
-const plane=(host,cls='')=>{const v=el('svg',{viewBox:'-250 -250 500 500',class:cls});host.parentNode.appendChild(v);v.style.transform=`translateZ(${(host.parentNode.children.length-1)*.15}px)`;v._z=+((host.parentNode.children.length-1)*.15).toFixed(2);return v};
+// crop sizes an SVG to its artwork (x y w h in watch units; top is the layer's top edge), as every spare pixel costs graphics memory
+const crop=(v,x,y,w,h)=>{v.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);Object.assign(v.style,{left:(x+250)/5+'%',top:(y+250)/5+'%',width:w/5+'%',height:h/5+'%',transformOrigin:`${-x/w*100}% ${-y/h*100}%`});return v};
+const plane=(host,cls='',box)=>{const v=el('svg',{viewBox:'-250 -250 500 500',class:cls});if(box)crop(v,...box);host.parentNode.appendChild(v);v.style.transform=`translateZ(${(host.parentNode.children.length-1)*.15}px)`;v._z=+((host.parentNode.children.length-1)*.15).toFixed(2);return v};
 // write to the DOM only when a value really changed
 const memo=(n,k)=>{const c=n._m||(n._m={});return v=>c[k]===v?false:(c[k]=v,true)};
 const A=(n,k,v)=>{memo(n,k)(v)&&n.setAttribute(k,v)};
@@ -584,7 +588,7 @@ const GOLD=`<linearGradient id="IDg" x1="0" y1="0" x2="1" y2="1"><stop offset="0
 
 const bezel={};
 /* ---------- strap ---------- */
-(()=>{const s=$('#svgStrap');
+(()=>{const s=crop($('#svgStrap'),-116,-560,232,1120);
  defs(s,`<linearGradient id="lea" x1="0" x2="1"><stop offset="0" stop-color="#0b0d12"/><stop offset=".5" stop-color="#1b2130"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
  <pattern id="tex" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="rgba(255,255,255,.04)"/><circle cx="4.5" cy="4.2" r=".6" fill="rgba(0,0,0,.25)"/></pattern>`);
  for(const dir of[-1,1]){
@@ -609,7 +613,7 @@ const bezel={};
  const tp=el('textPath',{href:'#ring'},t);tp.textContent='BANKSHOT BRIGADE · CALIBRE BB-1.10 · RICOCHET CHRONOMETER · 1 TO 4 PLAYERS · ANDROID ·';
  el('circle',{r:150,fill:'url(#sap)',stroke:'#6d4b1c','stroke-width':4},s);
  // rotor visible through sapphire
- const rotor=plane(s,'mv');bezel.rotor=rotor;
+ const rotor=plane(s,'mv',[-150,-150,300,300]);bezel.rotor=rotor;
  el('path',{d:'M0 0 L-140 -40 A146 146 0 0 1 140 -40 Z',fill:'url(#gb)',opacity:.85},rotor);
  el('circle',{r:16,fill:'#2a1d0a',stroke:'#e2be7a'},rotor);
  const st=el('text',{y:-92,'text-anchor':'middle',fill:'#3a2508','font-family':'Marcellus','font-size':15,'letter-spacing':3},rotor);st.textContent='SMARTSPHERE';
@@ -642,7 +646,7 @@ const gears=[];
  gear(-70,104,24,34,'#e3c487',2.4);
  gear(88,-104,20,28,'#d9b678',-3.1);
  // bridges
- const top=plane(s),bs=plane(s);
+ const top=plane(s),bs=plane(s,'',[-166,-56,92,92]);
  el('path',{d:'M-190 30 Q-120 -10 -40 -140 L10 -120 Q-70 20 -170 90 Z',fill:'url(#cotes)',stroke:'#6d4b1c','stroke-width':1.5,opacity:.95},top);
  el('path',{d:'M30 190 Q60 110 180 70 L190 120 Q100 150 80 196 Z',fill:'url(#cotes)',stroke:'#6d4b1c','stroke-width':1.5,opacity:.95},top);
  // balance wheel
@@ -672,7 +676,7 @@ const dial={};
  const trk=el('g',{},s);
  for(let i=0;i<60;i++){const big=i%5===0;el('line',{x1:0,y1:-188,x2:0,y2:big?-178:-183,stroke:'#f4ecdb','stroke-opacity':big?.9:.45,'stroke-width':big?1.6:.8,transform:`rotate(${i*6})`},trk)}
  // applied indices
- const idx=plane(s);dial.idx=idx;
+ const idx=plane(s,'',[-176,-176,352,352]);dial.idx=idx;
  for(let i=0;i<12;i++){
    if(i===0){el('path',{d:'M-11 -172 L11 -172 L6 -140 L-6 -140 Z',fill:'url(#gd)',stroke:'#5a3d12','stroke-width':.6},idx);
      el('rect',{x:-3,y:-168,width:6,height:22,rx:1,fill:'#f6f0dc'},idx);continue}
@@ -682,7 +686,7 @@ const dial={};
    el('rect',{x:-1.6,y:-168,width:3.2,height:20,rx:1,fill:'#f6f0dc'},g);
  }
  // brand text
- const tg=plane(s),sh=plane(s);dial.text=tg;dial.subLayer=sh;
+ const tg=plane(s,'',[-136,-128,310,264]),sh=plane(s,'',[-128,-26,256,154]);dial.text=tg;dial.subLayer=sh;
  const t1=el('text',{y:-108,'text-anchor':'middle',fill:'#f4ecdb','font-family':'Saira Stencil One','font-size':19,'letter-spacing':3},tg);t1.innerHTML='<tspan fill="#ffc94a">BANKSHOT</tspan> BRIGADE';
  const t2=el('text',{y:-90,'text-anchor':'middle',fill:'#d8b26e','font-family':'Share Tech Mono','font-size':8.5,'letter-spacing':4},tg);t2.textContent='RICOCHET CHRONOMETER';
  const t3=el('text',{y:118,'text-anchor':'middle',fill:'#a9b4c6','font-family':'Marcellus','font-size':10,'letter-spacing':5},tg);t3.textContent='ANGLE OF INCIDENCE · 360°';
@@ -764,7 +768,7 @@ function tank(g,body,dark){
 
 /* ---------- hands ---------- */
 const hands={};
-(()=>{const s=$('#svgHands');
+(()=>{const s=crop($('#svgHands'),-162,-162,324,324);
  defs(s,GOLD.replace('IDg','gh'));
  const hr=el('g',{},s);hands.h=hr;
  el('path',{d:'M-7 18 L-6 -70 L0 -102 L6 -70 L7 18 Z',fill:'url(#gh)',stroke:'#4a320e','stroke-width':.8},hr);
@@ -772,12 +776,12 @@ const hands={};
  const mn=el('g',{},s);hands.m=mn;
  el('path',{d:'M-5 22 L-4.5 -130 L0 -158 L4.5 -130 L5 22 Z',fill:'url(#gh)',stroke:'#4a320e','stroke-width':.8},mn);
  el('path',{d:'M-2 -30 L-1.8 -132 L0 -146 L1.8 -132 L2 -30 Z',fill:'#f6f0dc'},mn);
- const sc=plane(s,'mv');hands.s=sc;hands.hm=s;
+ const sc=plane(s,'mv',[-9,-178,18,220]);hands.s=sc;hands.hm=s;
  el('rect',{x:-1,y:-176,width:2,height:216,fill:'#ffc94a'},sc);
  el('path',{d:'M0 -176 L-4 -160 L4 -160 Z',fill:'#ffc94a'},sc);
  el('circle',{cy:28,r:6,fill:'none',stroke:'#ffc94a','stroke-width':2},sc);
  // the pinion is a tank
- const tk=el('g',{},plane(s));hands.tank=tk;const inner=el('g',{transform:'scale(1.05)'},tk);
+ const tk=el('g',{},plane(s,'',[-114,-34,150,190]));hands.tank=tk;const inner=el('g',{transform:'scale(1.05)'},tk);
  hands.turret=tank(inner,'#ffc94a','#6b4a08');
 })();
 
@@ -790,7 +794,7 @@ const hands={};
  const cr=el('g',{transform:'translate(236 0)'},s);bezel.crown=cr;
  el('rect',{x:0,y:-10,width:12,height:20,fill:'url(#gc)'},cr);
  el('rect',{x:10,y:-24,width:20,height:48,rx:5,fill:'url(#gc)',stroke:'#4a320e'},cr);
- const kn=el('g',{transform:'translate(236 0)'},plane(s,'mv'));bezel.knurlLayer=kn.parentNode;bezel.knurl=kn;for(let i=-20;i<=20;i+=4)el('line',{x1:12,y1:i,x2:28,y2:i,stroke:'rgba(60,40,10,.55)','stroke-width':1.2},kn);
+ const kn=el('g',{transform:'translate(236 0)'},plane(s,'mv',[246,-26,20,56]));bezel.knurlLayer=kn.parentNode;bezel.knurl=kn;for(let i=-20;i<=20;i+=4)el('line',{x1:12,y1:i,x2:28,y2:i,stroke:'rgba(60,40,10,.55)','stroke-width':1.2},kn);
  // case ring
  const ring='M0 -242 A242 242 0 1 1 -0.1 -242 Z M0 -201 A201 201 0 1 0 0.1 -201 Z';
  el('path',{d:ring,fill:'url(#gc)','fill-rule':'evenodd',stroke:'#4a320e','stroke-width':1.2},s);
@@ -865,7 +869,7 @@ function render(p,now){
 
   // exploded-view highlight
   const step=Math.min(5,Math.floor(clamp((p-.39)/.13)*6));
-  const lit=p>.39&&p<.53?step:-1, part=p>.27&&p<.55?step:-1;
+  const lit=p>.39&&p<.53?step:-1, part=step;
   if(part!==lastPart){parts.forEach((li,i)=>li.classList.toggle('on',i===part));lastPart=part}
   if(lit!==lastLit){layers.forEach((L,i)=>L.classList.toggle('lit',lit>=0&&partLayer[lit]===i));lastLit=lit}
   A(bezel.aim,'opacity',lit===0?.9:0);
@@ -888,7 +892,7 @@ function render(p,now){
   // bezel and crown
   spin(bezel.g,-t1*360+(dial.path.ang0*180/Math.PI+90)*arena);
   C(bezel.knurlLayer,'transform',`translate3d(0,${((p*400)%4*u).toFixed(2)}px,${bezel.knurlLayer._z}px)`);
-  C(bezel.sheen,'transform',`translate3d(${lerp(-40,40,(p*3)%1).toFixed(2)}%,0,0)`);
+  C(bezel.sheen,'transform',`rotate(45deg) translate3d(${(lerp(-111.1,111.1,(p*3)%1)-5.55).toFixed(2)}%,0,0)`);
 
   // dial → arena
   fade(dial.text,1-arena);fade(dial.subLayer,1-arena);
