@@ -1,0 +1,24 @@
+# Bankshot Brigade
+
+> Bankshot Brigade is a free top-down tank battle game for Android. Players bounce shells off walls to hit enemy tanks hiding behind cover, alone or with up to four players nearby.
+
+Key facts:
+
+- Platform: Android 8.0 or later, phones and tablets
+- Price: free with ads. Optional one-time purchases remove ads, add five premium themes, or unlock six tank upgrades. Every tank upgrade can also be earned by playing.
+- Players: 1 to 4, in co-op or versus, over the same Wi-Fi or a phone's hotspot. Friends without the app can join from a web browser on the same network.
+- Campaign: 40 hand-built battlefields, then endless generated ones
+- Escape mode: 40 guarded mazes where the goal is to reach the exit, then a new maze every time
+- Enemies: 8 tank types, including ones that bank shots off two walls
+- Difficulties: Sunday Drive, Standard Issue, Hot Metal and Absolute Bedlam
+- Themes: 10 free and 5 premium
+- Controls: the left thumb drives, the right thumb aims, and lifting it fires. An aim line shows where the shot will bounce.
+- Account: none needed
+- Developer: SmartSpherical
+
+## Links
+
+- [Official website](https://smartspherical.github.io/bankshot-brigade/): features, screenshots, trailer and frequently asked questions
+- [Google Play](https://play.google.com/store/apps/details?id=com.bankshot.brigade): install the game
+- [Trailer](https://www.youtube.com/watch?v=lA1qWJUNZSk): 50 seconds of gameplay
+- [Privacy policy](https://smartspherical.github.io/Bankshot-Brigade-Privacy-Policy/): how the app handles data
