@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bankshot Brigade">
 <meta property="og:title" content="Bankshot Brigade: Ricochet Tank Battles for Android">
-<meta property="og:description" content="Every shell ricochets. Find the angle, bank it off the wall and hit the tank behind cover. Free, for 1 to 4 players.">
+<meta property="og:description" content="Your shells ricochet. Find the angle, bank it off the wall and hit the tank behind cover. Free, for 1 to 4 players.">
 <meta property="og:url" content="https://smartspherical.github.io/bankshot-brigade/">
 <meta property="og:image" content="https://smartspherical.github.io/bankshot-brigade/img/og-image.jpg">
 <meta property="og:image:width" content="1024">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bankshot Brigade: Ricochet Tank Battles for Android">
-<meta name="twitter:description" content="Every shell ricochets. Find the angle and hit the tank behind cover. Free on Google Play.">
+<meta name="twitter:description" content="Your shells ricochet. Find the angle and hit the tank behind cover. Free on Google Play.">
 <meta name="twitter:image" content="https://smartspherical.github.io/bankshot-brigade/img/og-image.jpg">
 
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
@@ -59,7 +59,7 @@
       "@id": "https://smartspherical.github.io/bankshot-brigade/#game",
       "name": "Bankshot Brigade",
       "url": "https://smartspherical.github.io/bankshot-brigade/",
-      "description": "A top-down tank battle game where every shell ricochets. Plan bank shots, lay mines and dodge fire across 40 hand-built battlefields, endless generated levels and an escape mode, solo or with up to 4 players.",
+      "description": "A top-down tank battle game where your shells ricochet. Plan bank shots, lay mines and dodge fire across 40 hand-built battlefields, endless generated levels and an escape mode, solo or with up to 4 players.",
       "image": "https://smartspherical.github.io/bankshot-brigade/img/og-image.jpg",
       "screenshot": [
         "https://smartspherical.github.io/bankshot-brigade/img/screenshot-1-bank-shots.jpg",
@@ -85,11 +85,20 @@
       "inLanguage": "en"
     },
     {
+      "@type": "VideoObject",
+      "name": "Bankshot Brigade: Official Trailer",
+      "description": "The 50-second trailer for Bankshot Brigade, a ricochet tank battle game for Android.",
+      "thumbnailUrl": "https://smartspherical.github.io/bankshot-brigade/img/trailer.jpg",
+      "uploadDate": "2026-12-22T22:54:04-08:00",
+      "duration": "PT50S",
+      "embedUrl": "https://www.youtube.com/embed/lA1qWJUNZSk"
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Is Bankshot Brigade free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game is free with ads. A one-time purchase removes ads for good, and a separate purchase unlocks five premium themes. Both restore through Google Play."}},
+        {"@type": "Question", "name": "Is Bankshot Brigade free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game is free with ads. A one-time purchase removes ads for good, and another unlocks five premium themes. Six tank upgrades are also sold separately, or you can earn them all by playing. Purchases restore through Google Play."}},
         {"@type": "Question", "name": "How many players can play together?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 4 players, in co-op or versus. Everyone connects over the same Wi-Fi or a phone's hotspot. Friends without the app can join from a web browser on the same network."}},
-        {"@type": "Question", "name": "What is a bank shot?", "acceptedAnswer": {"@type": "Answer", "text": "Every shell in Bankshot Brigade ricochets off walls. A bank shot bounces a shell off one or more walls to hit a tank hiding behind cover. An aim line shows where your shot will bounce."}},
+        {"@type": "Question", "name": "What is a bank shot?", "acceptedAnswer": {"@type": "Answer", "text": "Your shells in Bankshot Brigade ricochet off walls. A bank shot bounces a shell off one or more walls to hit a tank hiding behind cover. An aim line shows where your shot will bounce."}},
         {"@type": "Question", "name": "How do the touch controls work?", "acceptedAnswer": {"@type": "Answer", "text": "Your left thumb drives and your right thumb aims. Lift your right thumb to fire, and tap the mine button to lay a mine, even while moving."}},
         {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bankshot Brigade has no accounts. Your progress stays on your phone."}},
         {"@type": "Question", "name": "Which phones does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Android phones and tablets running Android 8.0 or later."}}
@@ -217,6 +226,11 @@ main section.band{padding:clamp(80px,12vw,160px) clamp(20px,6vw,96px);max-width:
 .kicker{font:400 12px/1.4 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
 .band h2{font:400 clamp(34px,4.4vw,64px)/1.05 var(--serif);margin:0 0 22px;max-width:16em}
 .band p.intro{color:var(--muted);font-size:clamp(17px,1.3vw,20px);max-width:38em;margin:0 0 56px}
+.trailer{display:block;position:relative;aspect-ratio:16/9}
+.trailer img,.trailer iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.trailer .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(6,11,22,.82);border:1px solid var(--gold)}
+.trailer .play::before{content:"";position:absolute;left:34px;top:27px;border:solid transparent;border-width:15px 0 15px 24px;border-left-color:var(--gold)}
+.trailer:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .split{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,80px);align-items:center}
 .frame{border:1px solid var(--line);padding:10px;background:linear-gradient(160deg,rgba(216,178,110,.12),rgba(216,178,110,0) 40%);border-radius:4px}
 .frame img{border-radius:2px}
@@ -389,7 +403,7 @@ footer a:hover{color:var(--gold-hi)}
         <p class="eyebrow">Ricochet tank battles · Android</p>
         <h1><span class="l1">Bankshot</span> <span class="l2">Brigade</span>
           <span class="tag">The ricochet tank battle game, precise to the degree.</span></h1>
-        <p class="lede">A top-down tank battle game where every shell bounces off the walls. Find the angle, bank the shot, and hit the tank hiding behind cover.</p>
+        <p class="lede">A top-down tank battle game where your shells bounce off the walls. Find the angle, bank the shot, and hit the tank hiding behind cover.</p>
         <div class="cta-row">
           <a class="btn lg" href="https://play.google.com/store/apps/details?id=com.bankshot.brigade" rel="noopener" data-cta="hero">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6L20.6 12.6c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6Z"/></svg>
@@ -401,7 +415,7 @@ footer a:hover{color:var(--gold-hi)}
       <div class="scene" data-from=".12" data-to=".27">
         <p class="eyebrow">Calibrated to the degree</p>
         <h2>Read the wall like a <em>bezel.</em></h2>
-        <p class="lede">Every shell ricochets. One degree off and your shot comes back for you. An aim line shows exactly where each bounce will land, so the only thing left to master is the angle.</p>
+        <p class="lede">Your shells ricochet. One degree off and your shot comes back for you. An aim line shows exactly where each bounce will land, so the only thing left to master is the angle.</p>
       </div>
 
       <div class="scene" data-from=".29" data-to=".53">
@@ -458,7 +472,7 @@ footer a:hover{color:var(--gold-hi)}
   <div>
     <p class="kicker">The game</p>
     <h2 id="h-bank">Bank it off the wall.</h2>
-    <p class="intro" style="margin-bottom:0">Bankshot Brigade is a top-down tank battle game for Android where every shell ricochets. Plan bank shots, lay mines that clear dashed walls, dodge incoming fire, and clear each battlefield before your crew runs out. It's a tank shooter, an arcade game and a geometry puzzle at once.</p>
+    <p class="intro" style="margin-bottom:0">Bankshot Brigade is a top-down tank battle game for Android where your shells ricochet. Plan bank shots, lay mines that clear dashed walls, dodge incoming fire, and clear each battlefield before your crew runs out. It's a tank shooter, an arcade game and a geometry puzzle at once.</p>
   </div>
   <figure class="frame" style="margin:0">
     <picture>
@@ -467,6 +481,15 @@ footer a:hover{color:var(--gold-hi)}
         alt="Bankshot Brigade gameplay: a yellow player tank fires a shell that bounces off a crate to reach enemy tanks behind cover">
     </picture>
   </figure>
+</section>
+
+<section class="band" aria-labelledby="h-trailer">
+  <p class="kicker">Trailer</p>
+  <h2 id="h-trailer">No clear shot? Make one.</h2>
+  <a class="frame trailer" id="trailer" href="https://www.youtube.com/watch?v=lA1qWJUNZSk" rel="noopener" aria-label="Play the Bankshot Brigade trailer, 50 seconds">
+    <img src="img/trailer.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+    <span class="play" aria-hidden="true"></span>
+  </a>
 </section>
 
 <section class="band" aria-labelledby="h-modes">
@@ -524,7 +547,7 @@ footer a:hover{color:var(--gold-hi)}
       <tr><th scope="row">Enemies</th><td>8 enemy tank types</td></tr>
       <tr><th scope="row">Controls</th><td>Left thumb drives, right thumb aims, lift to fire, tap to lay a mine</td></tr>
       <tr><th scope="row">Themes</th><td>10 free, 5 premium</td></tr>
-      <tr><th scope="row">Price</th><td>Free with ads. Optional one-time purchases remove ads and unlock premium themes.</td></tr>
+      <tr><th scope="row">Price</th><td>Free with ads. Optional one-time purchases remove ads and unlock premium themes or tank upgrades.</td></tr>
       <tr><th scope="row">Account</th><td>None needed. Progress stays on your phone.</td></tr>
     </tbody>
   </table>
@@ -533,9 +556,9 @@ footer a:hover{color:var(--gold-hi)}
 <section class="band faq" aria-labelledby="h-faq">
   <p class="kicker">Questions</p>
   <h2 id="h-faq">Frequently asked.</h2>
-  <details><summary>Is Bankshot Brigade free?</summary><p>Yes. The game is free with ads. A one-time purchase removes ads for good, and a separate purchase unlocks five premium themes. Both restore through Google Play.</p></details>
+  <details><summary>Is Bankshot Brigade free?</summary><p>Yes. The game is free with ads. A one-time purchase removes ads for good, and another unlocks five premium themes. Six tank upgrades are also sold separately, or you can earn them all by playing. Purchases restore through Google Play.</p></details>
   <details><summary>How many players can play together?</summary><p>Up to 4 players, in co-op or versus. Everyone connects over the same Wi-Fi or a phone's hotspot. Friends without the app can join from a web browser on the same network.</p></details>
-  <details><summary>What is a bank shot?</summary><p>Every shell in Bankshot Brigade ricochets off walls. A bank shot bounces a shell off one or more walls to hit a tank hiding behind cover. An aim line shows where your shot will bounce.</p></details>
+  <details><summary>What is a bank shot?</summary><p>Your shells in Bankshot Brigade ricochet off walls. A bank shot bounces a shell off one or more walls to hit a tank hiding behind cover. An aim line shows where your shot will bounce.</p></details>
   <details><summary>How do the touch controls work?</summary><p>Your left thumb drives and your right thumb aims. Lift your right thumb to fire, and tap the mine button to lay a mine, even while moving.</p></details>
   <details><summary>Do I need an account?</summary><p>No. Bankshot Brigade has no accounts. Your progress stays on your phone.</p></details>
   <details><summary>Which phones does it run on?</summary><p>Android phones and tablets running Android 8.0 or later.</p></details>
@@ -958,6 +981,19 @@ new IntersectionObserver(e=>{
 }).observe(stageEl);
 render(cur,performance.now());
 })();
+</script>
+<script>
+/* The trailer loads from YouTube only after a click. Without this script, the link opens YouTube. */
+document.getElementById('trailer').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  const a=e.currentTarget,box=document.createElement('div'),f=document.createElement('iframe');
+  box.className=a.className;
+  f.src='https://www.youtube-nocookie.com/embed/lA1qWJUNZSk?autoplay=1&rel=0';
+  f.title='Bankshot Brigade trailer';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  box.append(f);a.replaceWith(box);f.focus();
+});
 </script>
 </body>
 </html>
